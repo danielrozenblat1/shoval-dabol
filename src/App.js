@@ -46,8 +46,8 @@ function App() {
   <NavBar/>
 <FirstScreen scrolled={scrolled}/>
 <Reccomends/>
-<ForthScreen/>
-{/* <When/> */}
+{/* <ForthScreen/> */}
+<When/>
 <SecondScreen/>
 <ThirdScreen/>
 
