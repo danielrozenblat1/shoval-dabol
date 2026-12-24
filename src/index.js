@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
+
+/* The new "שובל של אור" landing page lives on /or. Everything else is the
+   original site. Each one is loaded on demand so their styles never mix. */
+const isOr = window.location.pathname.replace(/\/+$/, '') === '/or';
+const Page = lazy(() => (isOr ? import('./pages/or/OrPage') : import('./App')));
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Suspense fallback={null}>
+      <Page />
+    </Suspense>
   </React.StrictMode>
 );
 
