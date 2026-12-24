@@ -5,8 +5,9 @@ import reportWebVitals from './reportWebVitals';
 
 /* The new "שובל של אור" landing page lives on /or. Everything else is the
    original site. Each one is loaded on demand so their styles never mix. */
-const isOr = window.location.pathname.replace(/\/+$/, '') === '/or';
-const Page = lazy(() => (isOr ? import('./pages/or/OrPage') : import('./App')));
+// The 'שובל של אור' page is the main site. The previous site stays on /old.
+const isOld = window.location.pathname.replace(/\/+$/, '') === '/old';
+const Page = lazy(() => (isOld ? import('./App') : import('./pages/or/OrPage')));
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
