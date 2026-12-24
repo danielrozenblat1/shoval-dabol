@@ -727,6 +727,55 @@
   padding-inline: 16px;
 }
 
+/* ---------- reviews: two endless ribbons ---------- */
+
+.reviews {
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.reviews .intro {
+  padding-inline: 20px;
+}
+
+.ribbon {
+  overflow: hidden;
+  padding-block: 12px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ribbonTrack {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  padding-inline-end: 18px;
+  animation: ribbon 90s linear infinite;
+}
+
+.ribbonReverse {
+  animation-direction: reverse;
+}
+
+.ribbon:hover .ribbonTrack {
+  animation-play-state: paused;
+}
+
+.ribbonTrack img {
+  display: block;
+  height: 260px;
+  width: auto;
+  flex: none;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px -18px rgba(95, 22, 112, 0.45);
+}
+
+@keyframes ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* ---------- about ---------- */
 
 .about {
@@ -1038,6 +1087,17 @@
 
   .faqRow {
     padding-inline: 20px;
+  }
+
+  .ribbonTrack {
+    gap: 12px;
+    padding-inline-end: 12px;
+    animation-duration: 70s;
+  }
+
+  .ribbonTrack img {
+    height: 190px;
+    border-radius: 14px;
   }
 
   .float {

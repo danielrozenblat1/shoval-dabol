@@ -15,6 +15,24 @@ import bg9 from './months/bg9.jpg';
 import t1 from './tracks/t1.jpg';
 import t2 from './tracks/t2.jpg';
 import t3 from './tracks/t3.jpg';
+import r1 from './reviews/r1.jpg';
+import r2 from './reviews/r2.jpg';
+import r3 from './reviews/r3.jpg';
+import r4 from './reviews/r4.jpg';
+import r5 from './reviews/r5.jpg';
+import r6 from './reviews/r6.jpg';
+import r7 from './reviews/r7.jpg';
+import r8 from './reviews/r8.jpg';
+import r9 from './reviews/r9.jpg';
+import r10 from './reviews/r10.jpg';
+import r11 from './reviews/r11.jpg';
+import r12 from './reviews/r12.jpg';
+import r13 from './reviews/r13.jpg';
+import r14 from './reviews/r14.jpg';
+import r15 from './reviews/r15.jpg';
+import r16 from './reviews/r16.jpg';
+import r17 from './reviews/r17.jpg';
+import r18 from './reviews/r18.jpg';
 import PrivacyPolicy from '../../components/privacy/Privacy';
 import {
   nextWorkshop,
@@ -50,6 +68,27 @@ const TRACK_IMG = [
   { src: t2, pos: '50% 35%' },
   { src: t3, pos: '50% 40%' },
 ];
+
+/* Client messages, shown as two endless ribbons. */
+const REVIEWS_A = [r1, r2, r3, r4, r5, r6, r7, r8, r9];
+const REVIEWS_B = [r10, r11, r12, r13, r14, r15, r16, r17, r18];
+
+const Ribbon = ({ items, reverse }) => (
+  <div className={styles.ribbon} dir="ltr">
+    <div className={`${styles.ribbonTrack} ${reverse ? styles.ribbonReverse : ''}`}>
+      {[...items, ...items].map((src, i) => (
+        <img
+          key={i}
+          src={src}
+          alt={i < items.length ? 'הודעה מלקוחה של שובל' : ''}
+          aria-hidden={i >= items.length}
+          loading="lazy"
+          height="260"
+        />
+      ))}
+    </div>
+  </div>
+);
 
 /* Fades sections in as they enter the viewport. */
 function useReveal() {
@@ -184,6 +223,7 @@ export default function OrPage() {
         <nav className={styles.nav} aria-label="ניווט ראשי">
           <a href="#workshops">סדנאות</a>
           <a href="#tracks">מסלולים</a>
+          <a href="#reviews">המלצות</a>
           <a href="#about">עליי</a>
           <a href="#faq">שאלות נפוצות</a>
         </nav>
@@ -329,6 +369,16 @@ export default function OrPage() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.reviews}`} id="reviews">
+          <div className={styles.intro} data-reveal>
+            <h2 className={styles.h2}>לקוחות ממליצות</h2>
+          </div>
+          <div data-reveal>
+            <Ribbon items={REVIEWS_A} />
+            <Ribbon items={REVIEWS_B} reverse />
           </div>
         </section>
 
