@@ -33,6 +33,8 @@ import r15 from './reviews/r15.jpg';
 import r16 from './reviews/r16.jpg';
 import r17 from './reviews/r17.jpg';
 import r18 from './reviews/r18.jpg';
+import r19 from './reviews/r19.jpg';
+import r20 from './reviews/r20.jpg';
 import PrivacyPolicy from '../../components/privacy/Privacy';
 import {
   nextWorkshop,
@@ -64,31 +66,84 @@ const MONTH_BG = [
 
 /* Photo on top of each track card, in the order of tracks.items. */
 const TRACK_IMG = [
-  { src: t1, pos: '50% 38%' },
+  { src: t1, pos: '50% 72%' },
   { src: t2, pos: '50% 35%' },
   { src: t3, pos: '50% 40%' },
 ];
 
-/* Client messages, shown as two endless ribbons. */
-const REVIEWS_A = [r1, r2, r3, r4, r5, r6, r7, r8, r9];
-const REVIEWS_B = [r10, r11, r12, r13, r14, r15, r16, r17, r18];
+/* Client messages Shoval picked, in her order. Shown as endless vertical
+   ribbons with one fixed width, so the text is the same size in all of them. */
+const REVIEWS = [
+  { src: r1, w: 720, h: 610 },
+  { src: r2, w: 720, h: 1283 },
+  { src: r3, w: 720, h: 369 },
+  { src: r4, w: 720, h: 371 },
+  { src: r5, w: 720, h: 961 },
+  { src: r6, w: 720, h: 622 },
+  { src: r7, w: 720, h: 553 },
+  { src: r8, w: 720, h: 790 },
+  { src: r9, w: 720, h: 611 },
+  { src: r10, w: 720, h: 580 },
+  { src: r11, w: 720, h: 734 },
+  { src: r12, w: 720, h: 368 },
+  { src: r13, w: 720, h: 658 },
+  { src: r14, w: 720, h: 478 },
+  { src: r15, w: 720, h: 667 },
+  { src: r16, w: 720, h: 601 },
+  { src: r17, w: 720, h: 298 },
+  { src: r18, w: 720, h: 1429 },
+  { src: r19, w: 720, h: 391 },
+  { src: r20, w: 720, h: 1002 },
+];
 
-const Ribbon = ({ items, reverse }) => (
-  <div className={styles.ribbon} dir="ltr">
-    <div className={`${styles.ribbonTrack} ${reverse ? styles.ribbonReverse : ''}`}>
-      {[...items, ...items].map((src, i) => (
-        <img
-          key={i}
-          src={src}
-          alt={i < items.length ? 'הודעה מלקוחה של שובל' : ''}
-          aria-hidden={i >= items.length}
-          loading="lazy"
-          height="260"
-        />
+/* Deals the messages into columns of similar total height. */
+const splitReviews = (count) => {
+  const cols = Array.from({ length: count }, () => ({ items: [], height: 0 }));
+  REVIEWS.forEach((r) => {
+    const shortest = cols.reduce((a, c) => (c.height < a.height ? c : a));
+    shortest.items.push(r);
+    shortest.height += r.h / r.w;
+  });
+  return cols;
+};
+
+const useColumnCount = () => {
+  const pick = () => (window.innerWidth < 640 ? 1 : window.innerWidth < 1000 ? 2 : 3);
+  const [count, setCount] = useState(pick);
+  useEffect(() => {
+    const onResize = () => setCount(pick());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  return count;
+};
+
+const ReviewColumns = () => {
+  const count = useColumnCount();
+  return (
+    <div className={styles.reviewCols}>
+      {splitReviews(count).map((col, c) => (
+        <div
+          key={`${count}-${c}`}
+          className={`${styles.reviewTrack} ${c % 2 ? styles.reviewTrackDown : ''}`}
+          style={{ animationDuration: `${Math.round(col.height * 14)}s` }}
+        >
+          {[...col.items, ...col.items].map((r, i) => (
+            <img
+              key={i}
+              src={r.src}
+              width={r.w}
+              height={r.h}
+              alt={i < col.items.length ? 'הודעה מלקוחה של שובל' : ''}
+              aria-hidden={i >= col.items.length}
+              loading="lazy"
+            />
+          ))}
+        </div>
       ))}
     </div>
-  </div>
-);
+  );
+};
 
 /* Fades sections in as they enter the viewport. */
 function useReveal() {
@@ -377,8 +432,7 @@ export default function OrPage() {
             <h2 className={styles.h2}>לקוחות ממליצות</h2>
           </div>
           <div data-reveal>
-            <Ribbon items={REVIEWS_A} />
-            <Ribbon items={REVIEWS_B} reverse />
+            <ReviewColumns />
           </div>
         </section>
 
